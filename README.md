@@ -58,3 +58,9 @@
 ```sh
 adb shell am broadcast -a io.github.dipsysu.notifdock.SYNC -p com.android.systemui
 ```
+
+## 许可证
+
+Copyright (C) 2026 DipsySu
+
+本项目以 [GNU GPL v3.0](LICENSE) 发布。可以自由使用、修改和再发布，发布修改版时必须以同一许可证公开源码。本程序不提供任何担保。
