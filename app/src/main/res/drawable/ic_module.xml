@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp" android:height="64dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#1C4F8F" android:pathData="M54,2 C94,2 106,14 106,54 C106,94 94,106 54,106 C14,106 2,94 2,54 C2,14 14,2 54,2 Z" />
+    <!-- Three docked icons above the one notification that stays. -->
+    <path android:fillColor="#FFFFFF" android:pathData="M28,30h8a5,5 0 0 1 5,5v8a5,5 0 0 1 -5,5h-8a5,5 0 0 1 -5,-5v-8a5,5 0 0 1 5,-5Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M50,30h8a5,5 0 0 1 5,5v8a5,5 0 0 1 -5,5h-8a5,5 0 0 1 -5,-5v-8a5,5 0 0 1 5,-5Z" />
+    <path android:fillColor="#7FD0FF" android:pathData="M72,30h8a5,5 0 0 1 5,5v8a5,5 0 0 1 -5,5h-8a5,5 0 0 1 -5,-5v-8a5,5 0 0 1 5,-5Z" />
+    <path android:fillColor="#8CFFFFFF" android:pathData="M31,58h46a8,8 0 0 1 8,8v5a8,8 0 0 1 -8,8h-46a8,8 0 0 1 -8,-8v-5a8,8 0 0 1 8,-8Z" />
+</vector>

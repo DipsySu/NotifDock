@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">常驻通知收纳</string>
+    <string name="xposed_description">把常驻通知收成通知栏时钟右侧的小图标，点按展开，再点收起。仅勾选「系统界面」，首次启用后重启系统界面生效。适配 ColorOS 17（Find X9 Pro）。</string>
+    <string-array name="xposed_scope" translatable="false">
+        <item>com.android.systemui</item>
+    </string-array>
+</resources>
