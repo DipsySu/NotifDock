@@ -1,6 +1,5 @@
 package io.github.dipsysu.notifdock;
 
-import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -64,7 +63,7 @@ public final class SettingsActivity extends Activity {
                 == Configuration.UI_MODE_NIGHT_YES;
         ink = dark ? 0xffeef1f5 : 0xff17202b;
         muted = dark ? 0xff9da8b5 : 0xff5d6977;
-        prefs = open();
+        prefs = getSharedPreferences(Contract.PREFS, MODE_PRIVATE);
         enabled = prefs.getBoolean(Contract.KEY_ENABLED, true);
         targets.addAll(prefs.getStringSet(Contract.KEY_TARGETS, Contract.DEFAULT_TARGETS));
 
@@ -92,19 +91,12 @@ public final class SettingsActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        sync(false);
+        sync();
     }
 
     @Override protected void onDestroy() {
         worker.shutdownNow();
         super.onDestroy();
-    }
-
-    /** LSPosed permits this mode for enabled modules only. Otherwise Android throws. */
-    @SuppressLint("WorldReadableFiles") @SuppressWarnings("deprecation")
-    private SharedPreferences open() {
-        try { return getSharedPreferences(Contract.PREFS, MODE_WORLD_READABLE); }
-        catch (SecurityException e) { return getSharedPreferences(Contract.PREFS, MODE_PRIVATE); }
     }
 
     private void loadApps() {
@@ -131,17 +123,18 @@ public final class SettingsActivity extends Activity {
         prefs.edit().putBoolean(Contract.KEY_ENABLED, enabled)
                 .putStringSet(Contract.KEY_TARGETS, new HashSet<>(targets)).apply();
         adapter.notifyDataSetChanged();
-        sync(true);
+        sync();
     }
 
-    /** Hands the settings to SystemUI, when changed, and asks what is ongoing at the moment. */
-    private void sync(boolean changed) {
+    /**
+     * Hands the settings to SystemUI and asks what is ongoing at the moment. Sent on every visit, so
+     * that a change made while the module was not running still arrives.
+     */
+    private void sync() {
         Intent i = new Intent(Contract.ACTION_SYNC).setPackage(Contract.SYSTEM_UI)
                 .addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
-        if (changed) {
-            i.putExtra(Contract.KEY_ENABLED, enabled);
-            i.putStringArrayListExtra(Contract.KEY_TARGETS, new ArrayList<>(targets));
-        }
+        i.putExtra(Contract.KEY_ENABLED, enabled);
+        i.putStringArrayListExtra(Contract.KEY_TARGETS, new ArrayList<>(targets));
         sendOrderedBroadcast(i, null, new BroadcastReceiver() {
             @Override public void onReceive(Context c, Intent reply) {
                 if (!isDestroyed()) received(getResultExtras(true));

@@ -7,11 +7,12 @@ import java.util.Set;
 
 /** Names shared by the settings page and the code that runs inside SystemUI. */
 final class Contract {
-    static final String VERSION = "1.0.0";
+    static final String VERSION = "1.0.1";
     static final String TAG = "NotifDock";
     static final String PACKAGE = "io.github.dipsysu.notifdock";
     static final String SYSTEM_UI = "com.android.systemui";
 
+    /** The settings page keeps the choice here. SystemUI keeps the copy it received under PACKAGE. */
     static final String PREFS = "dock";
     static final String KEY_ENABLED = "enabled";
     static final String KEY_TARGETS = "targets";

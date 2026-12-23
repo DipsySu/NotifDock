@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="io.github.dipsysu.notifdock"
-    android:versionCode="1"
-    android:versionName="1.0.0">
+    android:versionCode="2"
+    android:versionName="1.0.1">
     <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36" />
     <!-- Only this app can talk to the receiver the module registers inside SystemUI. -->
     <permission android:name="io.github.dipsysu.notifdock.permission.CONTROL"
@@ -21,8 +21,9 @@
         android:label="@string/app_name"
         android:supportsRtl="false">
         <meta-data android:name="xposedmodule" android:value="true" />
-        <!-- 93 and up: LSPosed shares MODE_WORLD_READABLE preferences with the hooked process. -->
-        <meta-data android:name="xposedminversion" android:value="93" />
+        <!-- Keep below 93: from there on LSPosed shares preferences with hooked processes, which it is
+             about to remove, and warns about the module. -->
+        <meta-data android:name="xposedminversion" android:value="82" />
         <meta-data android:name="xposeddescription" android:value="@string/xposed_description" />
         <meta-data android:name="xposedscope" android:resource="@array/xposed_scope" />
         <activity android:name=".SettingsActivity" android:exported="true"

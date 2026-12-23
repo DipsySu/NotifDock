@@ -6,6 +6,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
@@ -24,7 +25,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import de.robv.android.xposed.XSharedPreferences;
 import de.robv.android.xposed.XposedHelpers;
 
 /** What is docked. Lives in SystemUI; everything here runs on its main thread. */
@@ -33,6 +33,8 @@ final class Dock {
     private static final Runnable PUBLISH = Dock::publish;
 
     private static Context context;
+    /** SystemUI's own copy of the settings, so that a restart does not need the module's app. */
+    private static SharedPreferences store;
     private static KeyguardManager keyguard;
     /** SystemUI's own filter object: owner of the exclusion, and the way to ask for a new run. */
     private static Object filter;
@@ -169,18 +171,19 @@ final class Dock {
 
     private static void loadPreferences() {
         try {
-            XSharedPreferences p = new XSharedPreferences(Contract.PACKAGE, Contract.PREFS);
-            enabled = p.getBoolean(Contract.KEY_ENABLED, true);
-            targets = new HashSet<>(p.getStringSet(Contract.KEY_TARGETS, Contract.DEFAULT_TARGETS));
+            // Device protected storage is readable before the first unlock, when SystemUI starts.
+            store = context.createDeviceProtectedStorageContext()
+                    .getSharedPreferences(Contract.PACKAGE, Context.MODE_PRIVATE);
+            enabled = store.getBoolean(Contract.KEY_ENABLED, true);
+            targets = new HashSet<>(store.getStringSet(Contract.KEY_TARGETS, Contract.DEFAULT_TARGETS));
         } catch (Throwable e) { fail("preferences", e); }
     }
 
     private static void sync(BroadcastReceiver receiver, Intent i) {
         if (i.hasExtra(Contract.KEY_ENABLED)) {
-            enabled = i.getBooleanExtra(Contract.KEY_ENABLED, true);
             ArrayList<String> list = i.getStringArrayListExtra(Contract.KEY_TARGETS);
-            targets = new HashSet<>(list == null ? Collections.<String>emptyList() : list);
-            refresh("settings");
+            apply(i.getBooleanExtra(Contract.KEY_ENABLED, true),
+                    new HashSet<>(list == null ? Collections.<String>emptyList() : list));
         }
         if (!receiver.isOrderedBroadcast()) return;
         ArrayList<String> labels = new ArrayList<>();
@@ -191,6 +194,15 @@ final class Dock {
         reply.putStringArrayList(Contract.REPLY_LABELS, labels);
         receiver.setResultExtras(reply);
         receiver.setResultData(state());
+    }
+
+    private static void apply(boolean on, Set<String> chosen) {
+        if (on == enabled && chosen.equals(targets)) return;
+        enabled = on;
+        targets = chosen;
+        refresh("settings");
+        if (store != null) store.edit().putBoolean(Contract.KEY_ENABLED, on)
+                .putStringSet(Contract.KEY_TARGETS, new HashSet<>(chosen)).apply();
     }
 
     /** For troubleshooting over adb: am broadcast prints this. No package names or notification text. */
