@@ -10,7 +10,7 @@
 
 ## 使用
 
-1. 安装 APK，在 LSPosed 里启用，作用域只勾「系统界面」。
+1. 从 [Releases](https://github.com/DipsySu/NotifDock/releases) 下载 APK 并安装，在 LSPosed 里启用，作用域只勾「系统界面」。
 2. 重启一次系统界面：
 
    ```sh
@@ -49,7 +49,9 @@
 ./build.sh --test
 ```
 
-需要 JDK 17 以上和 Android SDK，输出 `dist/NotifDock.apk`，使用本机开发签名。
+需要 JDK 17 以上和 Android SDK（platform 与 build-tools），不用 Gradle。SDK 不在默认位置时设置 `ANDROID_HOME`。首次构建会下载并校验 Xposed API 82，只用于编译。
+
+输出 `dist/NotifDock.apk`，使用本机开发签名，密钥不存在时自动生成。它和 Releases 里的正式包签名不同，不能互相覆盖安装，要先卸载。正式签名和发布步骤见[签名与发布](docs/SIGNING.md)。
 
 查看 SystemUI 里的运行状态（需要 root 的 adb）：
 
