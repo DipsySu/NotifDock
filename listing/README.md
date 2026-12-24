@@ -59,23 +59,19 @@
 
 ## 兼容性
 
-实机验证环境：
-
-| 项目 | 版本 |
+| 状态 | 适用范围 |
 | --- | --- |
-| 机型 | OPPO Find X9 Pro（PLG110） |
-| 系统 | ColorOS 17.0.2.301（Android 17） |
-| 系统界面 | 17.99.02.1020 |
-| LSPosed | 2.2.3 |
-| 通知栏 | 通知栏与控制中心分开的样式，竖屏 |
+| 🟢 **已实测** | OPPO Find X9 Pro（PLG110），ColorOS 17.0.2.301（Android 17），系统界面（SystemUI）17.99.02.1020，LSPosed 2.2.3。竖屏，通知栏与控制中心分开。 |
+| 🟡 **理论兼容** | 其他 ColorOS 17 机型如果使用相同的 SystemUI 通知栏实现，可在通知栏与控制中心分开的模式下尝试。 |
+| ⚪ **待验证** | 其他 ColorOS 或 SystemUI 版本、合并式通知栏和横屏。 |
 
-模块依赖 ColorOS 系统界面的内部类，系统更新后可能失效。找不到需要的类时，模块不会隐藏任何通知。其他机型、其他 ColorOS 版本、横屏和合并样式的通知栏没有验证过。
+即使同为 ColorOS 17，不同机型的系统界面也可能有差异。系统更新后模块可能失效。如果找不到所需的 SystemUI 内部类，模块不会隐藏通知。
 
 **恢复原样**　停用模块并重启系统界面即可。系统界面的数据目录里会留下一个很小的设置文件，不影响系统。
 
 ## 反馈
 
-如遇问题，请在 [Issues](https://github.com/DipsySu/NotifDock/issues) 附上机型、ColorOS 版本、系统界面版本和复现步骤。截图请遮去通知里的私人内容。
+欢迎在 [Issues](https://github.com/DipsySu/NotifDock/issues) 分享机型、ColorOS 版本、SystemUI 版本、通知栏样式和实际效果。如有异常，请补充复现步骤。截图请遮去通知里的私人内容。
 
 <div align="center">
 <sub><a href="https://github.com/DipsySu/NotifDock">源码</a> · <a href="https://github.com/DipsySu/NotifDock/blob/main/listing/PRIVACY.md">隐私说明</a> · 以 GPL-3.0 发布</sub>
