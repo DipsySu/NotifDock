@@ -13,7 +13,9 @@
 
 1. 核对 [listing/](../listing/) 里的介绍、摘要、隐私说明和图标，确认没有真实的通知内容或账号信息。这个目录会原样成为官方模块仓库的内容。
 2. 按[申请草稿](../distribution/submission.md)在[官方表单](https://modules.lsposed.org/submission/)提交。申请会生成公开 Issue，机器人随后建好仓库并发出邀请。
-3. 接受邀请，在 GitHub 网页把模块仓库的 Description 设为「常驻通知收纳」。这一步只能在网页上做，留空就不会被收录。
+3. 接受维护邀请后，在模块仓库的 GitHub 首页编辑 About。LSPosed 会把 Description 显示为模块名。发布脚本接受原名「常驻通知收纳」，也接受以「常驻通知收纳 · NotifDock｜」开头、后面带有功能说明的简介。
+
+当前使用的 Description 为「常驻通知收纳 · NotifDock｜将常驻通知收纳到通知栏时钟旁，支持按应用选择、点击展开与自动收起（ColorOS 17）」。
 
 ## 发布一个版本
 
