@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -144,7 +145,13 @@ final class Dock {
         }
         if (capacity == value) return;
         capacity = value;
-        slots.clear();
+        // Only the icons that no longer fit give up their slot. Clearing them all would
+        // also close what the user opened, when a publish is already waiting.
+        int kept = 0;
+        for (Iterator<String> i = slots.iterator(); i.hasNext(); ) {
+            i.next();
+            if (value > 0 && ++kept > value) i.remove();
+        }
         refresh("capacity");
     }
 
